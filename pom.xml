@@ -10,6 +10,7 @@
   <modules>
     <module>msvc-eureka</module>
     <module>msvc-user</module>
+    <module>msvc-supplies</module>
   </modules>
 
   <groupId>ai.raics</groupId>
