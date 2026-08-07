@@ -43,7 +43,16 @@ public class UserServiceImpl implements UserService {
 
         User user = userRepository.findByAuth0Id(request.getAuth0Id())
                 .map(existing -> updateIfChanged(existing, request))
-                .orElseGet(() -> createUser(request));
+                .orElseGet(() ->
+                        userRepository.findByEmail(request.getEmail())
+                                .map(existing -> {
+                                    log.debug("auth0Id cambiado para {}: actualizando de {} a {}",
+                                            request.getEmail(), existing.getAuth0Id(), request.getAuth0Id());
+                                    existing.setAuth0Id(request.getAuth0Id());
+                                    return updateIfChanged(existing, request);
+                                })
+                                .orElseGet(() -> createUser(request))
+                );
 
         return userMapper.toResponse(user);
     }

@@ -11,6 +11,9 @@
     <module>msvc-eureka</module>
     <module>msvc-user</module>
     <module>msvc-supplies</module>
+    <module>msvc-batches</module>
+    <module>msvc-ponds</module>
+    <module>pond_register</module>
   </modules>
 
   <groupId>ai.raics</groupId>
