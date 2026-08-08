@@ -1,0 +1,128 @@
+name: CI - Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      eureka: ${{ steps.filter.outputs.eureka }}
+      user: ${{ steps.filter.outputs.user }}
+      supplies: ${{ steps.filter.outputs.supplies }}
+      batches: ${{ steps.filter.outputs.batches }}
+      ponds: ${{ steps.filter.outputs.ponds }}
+      pond_register: ${{ steps.filter.outputs.pond_register }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - 'pom.xml'
+            eureka:
+              - *shared
+              - 'msvc-eureka/**'
+            user:
+              - *shared
+              - 'msvc-user/**'
+            supplies:
+              - *shared
+              - 'msvc-supplies/**'
+            batches:
+              - *shared
+              - 'msvc-batches/**'
+            ponds:
+              - *shared
+              - 'msvc-ponds/**'
+            pond_register:
+              - *shared
+              - 'pond_register/**'
+
+  test-eureka:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.eureka == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Run tests - msvc-eureka
+        run: mvn -B -pl msvc-eureka test
+
+  test-user:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.user == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Run tests - msvc-user
+        run: mvn -B -pl msvc-user test
+
+  test-supplies:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.supplies == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Run tests - msvc-supplies
+        run: mvn -B -pl msvc-supplies test
+
+  test-batches:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.batches == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Run tests - msvc-batches
+        run: mvn -B -pl msvc-batches test
+
+  test-ponds:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.ponds == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Run tests - msvc-ponds
+        run: mvn -B -pl msvc-ponds test
+
+  test-pond-register:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.pond_register == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Run tests - pond_register
+        run: mvn -B -pl pond_register test
